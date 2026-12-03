@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KGC — Kayson Global Crafts · Plain Superwool from Kashmir</title>
+    <meta name="description" content="Plain, solid-colour Superwool shawls, stoles and dress-material fabrics from Srinagar, Kashmir, for fashion designers, boutiques and exporters." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <script>document.documentElement.className += " x-js";</script>
+    <style>
+      :root {
+        --x-ivory: #FAF7F2;
+        --x-ivory-2: #F3EEE6;
+        --x-white: #FFFFFF;
+        --x-ink: #1C1A17;
+        --x-body: #5A544C;
+        --x-line: #E2DBD0;
+        --x-line-2: #CFC6B8;
+        --x-green: #2F3B2F;
+        --x-camel: #A67C52;
+        --x-serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+        --x-sans: "Jost", "Montserrat", system-ui, sans-serif;
+        --x-ease: cubic-bezier(.22,.61,.36,1);
+        --x-gut: clamp(20px, 4vw, 56px);
+        --x-max: 1440px;
+      }
+      html { scroll-padding-top: 96px; }
+      body { background: var(--x-white); color: var(--x-body); font: 300 16px/1.7 var(--x-sans); }
+      .page.x-site { max-width: none; padding: 0; display: block; }
+      .x-site :focus-visible { outline: 1px solid var(--x-ink); outline-offset: 4px; border-radius: 0; }
+      .x-skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--x-ink); color: var(--x-ivory); padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; font: 400 12px/1 var(--x-sans); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; }
+      .x-skip:focus { top: 12px; }
+      .x-wrap { max-width: var(--x-max); margin: 0 auto; padding-inline: var(--x-gut); }
+
+      /* type */
+      .x-label { font: 400 12px/1.5 var(--x-sans); letter-spacing: .22em; text-transform: uppercase; color: var(--x-ink); margin: 0; }
+      .x-label--muted { color: var(--x-body); }
+      .x-h1, .x-h2, .x-h3 { font-family: var(--x-serif); font-weight: 300; color: var(--x-ink); letter-spacing: -0.01em; }
+      .x-h1 { font-size: clamp(40px, 6.4vw, 92px); line-height: 1.02; }
+      .x-h2 { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.08; }
+      .x-h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.2; font-weight: 400; }
+      .x-lead { font-size: 16px; line-height: 1.8; color: var(--x-body); max-width: 34em; }
+      .x-site p { margin: 0; }
+
+      /* buttons + links */
+      .x-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 1px solid var(--x-ink); background: transparent; color: var(--x-ink); font: 400 12px/1 var(--x-sans); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; cursor: pointer; border-radius: 0; transition: background-color .4s var(--x-ease), color .4s var(--x-ease), border-color .4s var(--x-ease); }
+      .x-btn:hover { background: var(--x-ink); color: var(--x-ivory); }
+      .x-btn--solid { background: var(--x-green); border-color: var(--x-green); color: var(--x-ivory); }
+      .x-btn--solid:hover { background: var(--x-ink); border-color: var(--x-ink); }
+      .x-btn--light { border-color: rgba(255,255,255,.9); color: #fff; }
+      .x-btn--light:hover { background: #fff; color: var(--x-ink); }
+      .x-btn--ghost-light { border-color: transparent; color: #fff; padding-inline: 4px; }
+      .x-btn--ghost-light span { border-bottom: 1px solid rgba(255,255,255,.7); padding-bottom: 4px; }
+      .x-btn--ghost-light:hover { background: transparent; color: #fff; }
+      .x-link { display: inline-flex; align-items: center; min-height: 44px; font: 400 12px/1 var(--x-sans); letter-spacing: .22em; text-transform: uppercase; color: var(--x-ink); text-decoration: none; position: relative; }
+      .x-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 1px; background: currentColor; transform-origin: left; transition: transform .5s var(--x-ease); }
+      .x-link:hover::after { transform: scaleX(.4); }
+
+      /* announcement + header */
+      .x-announce { background: var(--x-green); color: var(--x-ivory); text-align: center; padding: 9px var(--x-gut); font: 400 12px/1.5 var(--x-sans); letter-spacing: .16em; text-transform: uppercase; }
+      .x-announce a { color: inherit; text-decoration: underline; text-decoration-color: rgba(250,247,242,.5); text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-block: -13px; vertical-align: middle; }
+      .x-header { position: sticky; top: 0; z-index: 50; background: var(--x-white); border-bottom: 1px solid var(--x-line); }
+      .x-header__in { max-width: var(--x-max); margin: 0 auto; padding: 14px var(--x-gut); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; transition: padding .45s var(--x-ease); }
+      .x-header__logo { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+      .x-header__logo img { height: 72px; width: auto; transition: height .45s var(--x-ease); }
+      .x-header.is-compact .x-header__in { padding-block: 6px; }
+      .x-header.is-compact .x-header__logo img { height: 46px; }
+      .x-nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 30px); list-style: none; margin: 0; padding: 0; }
+      .x-nav--right { justify-content: flex-end; }
+      .x-nav a { font: 400 12px/1 var(--x-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--x-ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; position: relative; }
+      .x-nav a:not(.x-wa-ico)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 12px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .45s var(--x-ease); }
+      .x-nav a:hover::after { transform: scaleX(1); }
+      .x-wa-ico { width: 44px; height: 44px; justify-content: center; }
+      .x-wa-ico span { width: 34px; height: 34px; border: 1px solid var(--x-ink); border-radius: 50%; display: grid; place-items: center; transition: background-color .4s var(--x-ease), color .4s var(--x-ease); }
+      .x-wa-ico:hover span { background: var(--x-ink); color: var(--x-ivory); }
+      .x-wa-ico svg { width: 17px; height: 17px; }
+      .x-burger { display: none; width: 44px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer; color: var(--x-ink); }
+      .x-burger span { display: block; width: 22px; height: 1px; background: currentColor; margin: 6px auto; }
+      .x-menu { position: fixed; inset: 0; z-index: 80; background: var(--x-ivory); display: flex; flex-direction: column; padding: 20px var(--x-gut) 40px; opacity: 0; visibility: hidden; transition: opacity .45s var(--x-ease), visibility .45s; overflow-y: auto; }
+      .x-menu.is-open { opacity: 1; visibility: visible; }
+      .x-menu__top { display: flex; justify-content: space-between; align-items: center; }
+      .x-menu__top img { height: 52px; width: auto; }
+      .x-menu__close { width: 44px; height: 44px; border: 0; background: none; font: 300 30px/1 var(--x-sans); color: var(--x-ink); cursor: pointer; }
+      .x-menu ul { list-style: none; margin: 40px 0 0; padding: 0; }
+      .x-menu li a { display: block; padding: 10px 0; font: 300 34px/1.2 var(--x-serif); color: var(--x-ink); text-decoration: none; border-bottom: 1px solid var(--x-line); }
+      .x-menu__foot { margin-top: auto; padding-top: 32px; display: grid; gap: 8px; }
+      .x-menu__foot a { color: var(--x-ink); display: flex; align-items: center; min-height: 44px; }
+
+      @media (max-width: 1020px) {
+        .x-nav { display: none; }
+        .x-burger { display: block; }
+        .x-header__in { grid-template-columns: 44px 1fr 44px; }
+        .x-header__logo { justify-self: center; }
+        .x-header__logo img { height: 54px; }
+        .x-header.is-compact .x-header__logo img { height: 44px; }
+        .x-header__wa-m { display: inline-flex !important; }
+      }
+      .x-header__wa-m { display: none !important; }
+
+      /* hero */
+      .x-hero { position: relative; height: min(92vh, 980px); min-height: 520px; overflow: hidden; background: #2A2622; }
+      .x-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+      .x-hero::after { content: ""; position: absolute; inset: 0; background: rgba(20,18,15,.28); }
+      .x-hero__copy { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; max-width: var(--x-max); margin: 0 auto; padding: 0 var(--x-gut) clamp(40px, 8vh, 88px); color: #fff; }
+      .x-hero__copy .x-label { color: #fff; margin-bottom: 22px; }
+      .x-hero__copy .x-h1 { color: #fff; max-width: 11em; }
+      .x-hero__sub { color: rgba(255,255,255,.92); max-width: 34em; margin-top: 22px !important; font-size: 16px; line-height: 1.7; }
+      .x-hero__ctas { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 32px; }
+
+      /* sections */
+      .x-sec { padding-block: clamp(72px, 10vw, 140px); }
+      .x-sec--ivory { background: var(--x-ivory); }
+      .x-sec--ivory2 { background: var(--x-ivory-2); }
+      .x-sec__head { text-align: center; max-width: 760px; margin: 0 auto clamp(40px, 6vw, 72px); display: grid; gap: 18px; justify-items: center; }
+      .x-sec__head .x-lead { margin: 0 auto; text-align: center; }
+
+      /* image zoom */
+      .x-zoom { overflow: hidden; background: var(--x-ivory-2); }
+      .x-zoom img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--x-ease); }
+      a:hover .x-zoom img, .x-zoom:hover img { transform: scale(1.045); }
+
+      /* collection tiles */
+      .x-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 28px); }
+      .x-tile { text-decoration: none; color: inherit; display: grid; gap: 18px; }
+      .x-tile .x-zoom { aspect-ratio: 4 / 5.4; }
+      .x-tile__name { text-align: center; display: grid; gap: 8px; justify-items: center; }
+      .x-tile__name p:not(.x-label) { font-size: 15px; }
+      .x-tile .x-link { min-height: 36px; }
+      .x-tile .x-link::after { bottom: 6px; }
+
+      /* split */
+      .x-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 7vw, 120px); align-items: center; }
+      .x-split--rev .x-split__media { order: 2; }
+      .x-split__media.x-zoom { aspect-ratio: 4 / 5; }
+      .x-split__text { display: grid; gap: 24px; max-width: 520px; }
+      .x-points { list-style: none; margin: 4px 0 0; padding: 0; border-top: 1px solid var(--x-line); }
+      .x-points li { padding: 13px 0; border-bottom: 1px solid var(--x-line); font-size: 15px; color: var(--x-ink); display: flex; gap: 14px; align-items: baseline; }
+      .x-points li::before { content: ""; width: 14px; height: 1px; background: var(--x-camel); flex: none; transform: translateY(-4px); }
+      .x-sign { font: italic 300 24px/1.3 var(--x-serif); color: var(--x-ink); }
+      .x-pillars { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--x-line); margin-top: 8px; }
+      .x-pillars p { padding: 18px 12px 0 0; font: 400 12px/1.6 var(--x-sans); letter-spacing: .18em; text-transform: uppercase; color: var(--x-ink); }
+      .x-pillars p + p { padding-left: 14px; border-left: 1px solid var(--x-line); }
+
+      @media (max-width: 860px) {
+        .x-tiles { grid-template-columns: 1fr; gap: 48px; }
+        .x-tile .x-zoom { aspect-ratio: 4 / 4.6; }
+        .x-split { grid-template-columns: 1fr; }
+        .x-split--rev .x-split__media { order: 0; }
+        .x-pillars { grid-template-columns: 1fr; }
+        .x-pillars p + p { padding-left: 0; border-left: 0; }
+        .x-pillars p { padding-bottom: 14px; border-bottom: 1px solid var(--x-line); }
+      }
+
+      /* product grid */
+      .x-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(14px, 3vw, 40px); border-top: 1px solid var(--x-line); border-bottom: 1px solid var(--x-line); margin-bottom: clamp(32px, 5vw, 56px); }
+      .x-filter button { background: none; border: 0; cursor: pointer; min-height: 52px; min-width: 44px; padding: 0 2px; font: 400 12px/1 var(--x-sans); letter-spacing: .22em; text-transform: uppercase; color: var(--x-body); position: relative; }
+      .x-filter button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--x-ink); transform: scaleX(0); transition: transform .45s var(--x-ease); }
+      .x-filter button[aria-pressed="true"] { color: var(--x-ink); }
+      .x-filter button[aria-pressed="true"]::after, .x-filter button:hover::after { transform: scaleX(1); }
+      .x-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(36px, 4vw, 56px) clamp(14px, 2vw, 28px); transition: opacity .3s var(--x-ease); }
+      .x-grid.is-fading { opacity: 0; }
+      .x-prod { display: grid; gap: 6px; align-content: start; }
+      .x-prod[hidden] { display: none; }
+      .x-prod .x-zoom { aspect-ratio: 4 / 5; margin-bottom: 14px; }
+      .x-prod h3 { font: 400 21px/1.25 var(--x-serif); color: var(--x-ink); }
+      .x-prod h3 span { display: block; }
+      .x-prod p { font-size: 14px; line-height: 1.55; }
+      .x-prod .x-link { min-height: 44px; justify-self: start; }
+      .x-prod .x-link::after { bottom: 10px; }
+      @media (max-width: 960px) { .x-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 420px) { .x-prod h3 { font-size: 19px; } }
+
+      /* lookbook */
+      .x-look { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: clamp(14px, 2vw, 28px); align-items: end; }
+      .x-look figure { margin: 0; display: grid; gap: 14px; }
+      .x-look .x-zoom { aspect-ratio: 3 / 4; }
+      .x-look figure:nth-child(2) .x-zoom { aspect-ratio: 4 / 5; }
+      .x-look figcaption { font: italic 300 19px/1.4 var(--x-serif); color: var(--x-ink); }
+      .x-look figcaption b { font: 400 12px/1 var(--x-sans); font-style: normal; letter-spacing: .2em; margin-right: 10px; color: #6E5135; }
+      @media (max-width: 760px) { .x-look { grid-template-columns: 1fr; gap: 40px; } .x-look figure:nth-child(2) .x-zoom { aspect-ratio: 3 / 4; } }
+
+      /* craft */
+      .x-craft__top { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 7vw, 120px); align-items: end; margin-bottom: clamp(48px, 7vw, 96px); }
+      .x-craft__top .x-zoom { aspect-ratio: 4 / 5; }
+      .x-craft__intro { display: grid; gap: 22px; padding-bottom: 12px; }
+      .x-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--x-line-2); }
+      .x-steps li { padding: 28px 24px 0 0; display: grid; gap: 10px; align-content: start; }
+      .x-steps li + li { padding-left: 24px; border-left: 1px solid var(--x-line); }
+      .x-steps .x-num { font: 300 40px/1 var(--x-serif); color: var(--x-camel); }
+      .x-steps h3 { font: 400 12px/1.4 var(--x-sans); letter-spacing: .22em; text-transform: uppercase; color: var(--x-ink); }
+      .x-steps p { font-size: 15px; line-height: 1.7; }
+      @media (max-width: 960px) { .x-steps { grid-template-columns: repeat(2, 1fr); } .x-steps li:nth-child(3) { padding-left: 0; border-left: 0; } .x-steps li { padding-bottom: 28px; } }
+      @media (max-width: 760px) { .x-craft__top { grid-template-columns: 1fr; } }
+      @media (max-width: 520px) { .x-steps { grid-template-columns: 1fr; } .x-steps li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--x-line); } }
+
+      /* colours */
+      .x-split__media--wide.x-zoom { aspect-ratio: 3 / 2; }
+
+      /* trade */
+      .x-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); }
+      .x-cols > div { border-top: 1px solid var(--x-line-2); padding-top: 24px; display: grid; gap: 12px; align-content: start; }
+      .x-services { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 22px 0; border-top: 1px solid var(--x-line); border-bottom: 1px solid var(--x-line); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 0; }
+      .x-services li { font: 400 12px/1.6 var(--x-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--x-ink); padding: 0 18px; }
+      .x-services li + li { border-left: 1px solid var(--x-line-2); }
+      .x-trade__line { text-align: center; margin-top: 36px !important; font: italic 300 clamp(22px, 2.4vw, 30px)/1.35 var(--x-serif); color: var(--x-ink); }
+      @media (max-width: 860px) { .x-cols { grid-template-columns: 1fr; } .x-services { flex-direction: column; align-items: center; } .x-services li + li { border-left: 0; } }
+
+      /* form */
+      .x-form { max-width: 880px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 34px 40px; }
+      .x-field { display: grid; gap: 4px; }
+      .x-field--full { grid-column: 1 / -1; }
+      .x-field label, .x-field legend { font: 400 12px/1.4 var(--x-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--x-body); padding: 0; }
+      .x-field input, .x-field textarea { font: 300 17px/1.5 var(--x-sans); color: var(--x-ink); background: transparent; border: 0; border-bottom: 1px solid var(--x-line-2); border-radius: 0; padding: 10px 0; min-height: 44px; width: 100%; transition: border-color .4s var(--x-ease); }
+      .x-field textarea { resize: vertical; min-height: 96px; }
+      .x-field input:focus, .x-field textarea:focus { outline: none; border-bottom-color: var(--x-ink); }
+      .x-field input:focus-visible, .x-field textarea:focus-visible { outline: none; box-shadow: 0 1px 0 0 var(--x-ink); }
+      fieldset.x-field { border: 0; margin: 0; padding: 0; min-width: 0; }
+      .x-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+      .x-chip { position: relative; }
+      .x-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+      .x-chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 1px solid var(--x-line-2); border-radius: 2px; font: 400 12px/1 var(--x-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--x-ink); cursor: pointer; transition: background-color .35s var(--x-ease), color .35s var(--x-ease), border-color .35s var(--x-ease); }
+      .x-chip input:checked + span { background: var(--x-green); border-color: var(--x-green); color: var(--x-ivory); }
+      .x-chip input:focus-visible + span { outline: 1px solid var(--x-ink); outline-offset: 3px; }
+      .x-form__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 10px; }
+      .x-form__note { grid-column: 1 / -1; text-align: center; font-size: 13px; }
+      @media (max-width: 680px) { .x-form { grid-template-columns: 1fr; gap: 28px; } .x-form__actions .x-btn { width: 100%; } }
+
+      /* contact */
+      .x-contact { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(32px, 7vw, 120px); align-items: start; }
+      .x-contact dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+      .x-contact dl > div { border-top: 1px solid var(--x-line-2); padding: 18px 0 26px; }
+      .x-contact dt { font: 400 12px/1.4 var(--x-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--x-body); margin-bottom: 8px; }
+      .x-contact dd { margin: 0; font: 400 22px/1.35 var(--x-serif); color: var(--x-ink); }
+      .x-contact dd a { color: inherit; text-decoration: underline; text-decoration-color: var(--x-line-2); text-decoration-thickness: 1px; text-underline-offset: 6px; display: inline-flex; align-items: center; min-height: 44px; }
+      .x-contact dd a:hover { text-decoration-color: var(--x-ink); }
+      .x-contact dd .x-link { font-family: var(--x-sans); border: 0; margin-top: 4px; }
+      @media (max-width: 860px) { .x-contact { grid-template-columns: 1fr; } }
+      @media (max-width: 560px) { .x-contact dl { grid-template-columns: 1fr; } }
+
+      /* footer */
+      .x-foot { background: var(--x-ivory); border-top: 1px solid var(--x-line); padding-top: clamp(56px, 7vw, 96px); }
+      .x-foot__card { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 60px; align-items: end; padding-bottom: clamp(48px, 6vw, 72px); border-bottom: 1px solid var(--x-line); }
+      .x-foot__card .x-h3 { font-size: clamp(26px, 2.6vw, 34px); font-weight: 300; }
+      .x-foot__card form { display: flex; gap: 16px; align-items: end; }
+      .x-foot__card .x-field { flex: 1; }
+      .x-foot__cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-block: clamp(40px, 5vw, 64px); }
+      .x-foot__cols h2 { font: 500 12px/1.4 var(--x-sans); letter-spacing: .22em; text-transform: uppercase; color: var(--x-ink); margin-bottom: 14px; }
+      .x-foot__cols ul { list-style: none; margin: 0; padding: 0; }
+      .x-foot__cols li { font-size: 14px; }
+      .x-foot__cols a { color: var(--x-body); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+      .x-foot__cols a:hover { color: var(--x-ink); text-decoration: underline; text-underline-offset: 4px; }
+      .x-foot__cols li.x-plain { padding: 7px 0; }
+      .x-foot__bottom { border-top: 1px solid var(--x-line); padding-block: 22px 96px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+      .x-foot__bottom img { height: 44px; width: auto; }
+      .x-foot__bottom p { color: var(--x-body); }
+      @media (max-width: 860px) { .x-foot__card { grid-template-columns: 1fr; } .x-foot__cols { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 480px) { .x-foot__card form { flex-direction: column; align-items: stretch; } }
+
+      /* floating whatsapp */
+      .x-float { position: fixed; right: clamp(16px, 2.5vw, 32px); bottom: clamp(16px, 2.5vw, 32px); z-index: 60; width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--x-ink); background: rgba(255,255,255,.94); color: var(--x-ink); display: grid; place-items: center; text-decoration: none; transition: background-color .4s var(--x-ease), color .4s var(--x-ease); }
+      .x-float:hover { background: var(--x-ink); color: var(--x-ivory); }
+      .x-float svg { width: 22px; height: 22px; }
+      .x-site .x-float:focus-visible { border-radius: 50%; }
+
+      /* reveal */
+      .x-js .x-reveal { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--x-ease), transform 1s var(--x-ease); }
+      .x-js .x-reveal.is-in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .x-js .x-reveal { opacity: 1; transform: none; transition: none; }
+        .x-zoom img, .x-header__in, .x-header__logo img, .x-menu, .x-grid { transition: none !important; }
+        a:hover .x-zoom img, .x-zoom:hover img { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page x-site" id="top">
+      <a class="x-skip" href="#main">Skip to content</a>
+      <p class="x-announce">Trade enquiries worldwide · Samples on request · WhatsApp <a href="https://wa.me/919419176883" target="_blank" rel="noopener">+91 94191 76883</a></p>
+
+      <header class="x-header" id="x-header">
+        <div class="x-header__in">
+          <button class="x-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="x-menu"><span></span><span></span><span></span></button>
+          <ul class="x-nav">
+            <li><a href="#shop" data-filter="shawls">Shawls</a></li>
+            <li><a href="#stoles">Stoles</a></li>
+            <li><a href="#fabrics">Fabrics</a></li>
+            <li><a href="#colours">Colours</a></li>
+            <li><a href="#craft">Craft</a></li>
+          </ul>
+          <a class="x-header__logo" href="#top" aria-label="KGC Kayson Global Crafts, back to top"><img src="kgc-logo-kayson.png" alt="KGC Kayson Global Crafts" /></a>
+          <ul class="x-nav x-nav--right">
+            <li><a href="#house">About</a></li>
+            <li><a href="#trade">Trade</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a class="x-wa-ico" href="https://wa.me/919419176883" target="_blank" rel="noopener" aria-label="WhatsApp KGC on +91 94191 76883"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 20.4l1.2-4.1A8.4 8.4 0 1 1 8 19.3z"/><path d="M9.2 8.1c-.4 3.2 3.4 7 6.6 6.6l.8-1.5-1.9-1-.9.8c-1.2-.5-2.2-1.5-2.7-2.7l.8-.9-1-1.9z"/></svg></span></a></li>
+          </ul>
+          <a class="x-wa-ico x-header__wa-m" href="https://wa.me/919419176883" target="_blank" rel="noopener" aria-label="WhatsApp KGC"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 20.4l1.2-4.1A8.4 8.4 0 1 1 8 19.3z"/><path d="M9.2 8.1c-.4 3.2 3.4 7 6.6 6.6l.8-1.5-1.9-1-.9.8c-1.2-.5-2.2-1.5-2.7-2.7l.8-.9-1-1.9z"/></svg></span></a>
+        </div>
+      </header>
+
+      <div class="x-menu" id="x-menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+        <div class="x-menu__top">
+          <img src="kgc-logo-kayson.png" alt="KGC Kayson Global Crafts" />
+          <button class="x-menu__close" type="button" aria-label="Close menu">×</button>
+        </div>
+        <ul>
+          <li><a href="#shop" data-filter="shawls">Shawls</a></li>
+          <li><a href="#stoles">Stoles</a></li>
+          <li><a href="#fabrics">Fabrics</a></li>
+          <li><a href="#colours">Colours</a></li>
+          <li><a href="#craft">Craft</a></li>
+          <li><a href="#house">About</a></li>
+          <li><a href="#trade">Trade</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="x-menu__foot">
+          <p class="x-label x-label--muted">Trade enquiries worldwide</p>
+          <a href="https://wa.me/919419176883" target="_blank" rel="noopener">WhatsApp +91 94191 76883</a>
+          <a href="mailto:kayson507@gmail.com">kayson507@gmail.com</a>
+        </div>
+      </div>
+
+      <main class="x-main" id="main">
+        <section class="x-hero" aria-label="Introduction">
+          <img src="fx-hero.jpg" alt="A woman wrapped in a camel Superwool stole against a stone wall" />
+          <div class="x-hero__copy">
+            <p class="x-label">Srinagar · Manufacturer &amp; supplier</p>
+            <h1 class="x-h1">Plain Superwool. Your canvas, from Kashmir.</h1>
+            <p class="x-hero__sub">Solid-colour Superwool shawls, stoles and dress-material fabrics for fashion designers, boutiques and exporters. Soft, fine and ready for your dye, embroidery, print or label.</p>
+            <div class="x-hero__ctas">
+              <a class="x-btn x-btn--light" href="#collections">Discover the collection</a>
+              <a class="x-btn x-btn--ghost-light" href="#quote"><span>Request a trade quote</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="collections" aria-labelledby="collections-h">
+          <div class="x-wrap">
+            <div class="x-sec__head x-reveal">
+              <p class="x-label x-label--muted">The collections</p>
+              <h2 class="x-h2" id="collections-h">Three plain essentials</h2>
+            </div>
+            <div class="x-tiles">
+              <a class="x-tile x-reveal" href="#shop" data-filter="shawls">
+                <div class="x-zoom"><img src="sw-shawls.jpg" alt="Five plain shawls hanging in camel, green, maroon, navy and ivory" /></div>
+                <div class="x-tile__name"><p class="x-label">Shawls</p><p>Plain, full-size shawls in solid colours.</p><span class="x-link">Explore</span></div>
+              </a>
+              <a class="x-tile x-reveal" href="#stoles">
+                <div class="x-zoom"><img src="sw-stoles.jpg" alt="Pastel stoles in rose, sage, grey and oat on a linen table" /></div>
+                <div class="x-tile__name"><p class="x-label">Stoles</p><p>Lighter, narrower, plain stoles for every season.</p><span class="x-link">Explore</span></div>
+              </a>
+              <a class="x-tile x-reveal" href="#fabrics">
+                <div class="x-zoom"><img src="sw-fabric.jpg" alt="Shelves of plain fabric rolls" /></div>
+                <div class="x-tile__name"><p class="x-label">Dress Fabrics</p><p>Plain Superwool by the length, for suits, coats and kurtas.</p><span class="x-link">Explore</span></div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec x-sec--ivory" id="house" aria-labelledby="house-h">
+          <div class="x-wrap x-split">
+            <div class="x-split__media x-zoom x-reveal"><img src="fx-designer.jpg" alt="A designer draping a garment in the atelier" /></div>
+            <div class="x-split__text x-reveal">
+              <p class="x-label x-label--muted">The House</p>
+              <h2 class="x-h2" id="house-h">A Kashmir mill house for the trade.</h2>
+              <p class="x-lead">KGC — Kayson Global Crafts, a sister concern of Kayson Agencies, manufactures and supplies plain Superwool shawls, stoles and dress-material fabrics from Srinagar. We keep it plain on purpose: a clean, fine base that designers, boutiques and exporters can make their own.</p>
+              <p class="x-sign">— H.B. Ahmed, CEO</p>
+              <div class="x-pillars"><p>Plain &amp; solid colours</p><p>Made in Srinagar</p><p>Built for the trade</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="shop" aria-labelledby="shop-h">
+          <div class="x-wrap">
+            <div class="x-sec__head x-reveal">
+              <p class="x-label x-label--muted">For the trade · Prices on enquiry</p>
+              <h2 class="x-h2" id="shop-h">The Collection</h2>
+            </div>
+            <div class="x-filter" role="group" aria-label="Filter the collection">
+              <button type="button" data-f="all" aria-pressed="true">All</button>
+              <button type="button" data-f="shawls" aria-pressed="false">Shawls</button>
+              <button type="button" data-f="stoles" aria-pressed="false">Stoles</button>
+              <button type="button" data-f="fabrics" aria-pressed="false">Fabrics</button>
+              <button type="button" data-f="colours" aria-pressed="false">Colours</button>
+            </div>
+            <div class="x-grid" id="x-grid" aria-live="polite">
+              <article class="x-prod" data-cat="shawls">
+                <div class="x-zoom"><img src="sw-shawls.jpg" alt="Plain Superwool shawls, the camel shawl in front" style="object-position: 15% center" loading="lazy" /></div>
+                <h3>Superwool Shawl <span>Camel</span></h3>
+                <p>Full-size plain shawl, fringed edges</p>
+                <a class="x-link" data-enquire="Superwool Shawl — Camel" href="https://wa.me/919419176883" target="_blank" rel="noopener">Enquire</a>
+              </article>
+              <article class="x-prod" data-cat="stoles">
+                <div class="x-zoom"><img src="fx-stole.jpg" alt="A dusty rose Superwool stole, worn" loading="lazy" /></div>
+                <h3>Superwool Stole <span>Dusty Rose</span></h3>
+                <p>Light, narrow, everyday stole</p>
+                <a class="x-link" data-enquire="Superwool Stole — Dusty Rose" href="https://wa.me/919419176883" target="_blank" rel="noopener">Enquire</a>
+              </article>
+              <article class="x-prod" data-cat="shawls">
+                <div class="x-zoom"><img src="fx-shawl.jpg" alt="A bottle green Superwool shawl, worn" loading="lazy" /></div>
+                <h3>Superwool Shawl <span>Bottle Green</span></h3>
+                <p>Solid colour, ready for embroidery</p>
+                <a class="x-link" data-enquire="Superwool Shawl — Bottle Green" href="https://wa.me/919419176883" target="_blank" rel="noopener">Enquire</a>
+              </article>
+              <article class="x-prod" data-cat="stoles">
+                <div class="x-zoom"><img src="sw-stole-detail.jpg" alt="Folded pastel stoles with a camel stole on a chair" loading="lazy" /></div>
+                <h3>Superwool Stole <span>Pastel Set</span></h3>
+                <p>Rose, sage, grey, oat</p>
+                <a class="x-link" data-enquire="Superwool Stole — Pastel Set" href="https://wa.me/919419176883" target="_blank" rel="noopener">Enquire</a>
+              </article>
+              <article class="x-prod" data-cat="fabrics">
+                <div class="x-zoom"><img src="sw-fabric-detail.jpg" alt="Folded charcoal fabric beside a yarn cone" loading="lazy" /></div>
+                <h3>Dress-Material Fabric <span>By the length</span></h3>
+                <p>For suits, coats and kurtas</p>
+                <a class="x-link" data-enquire="Dress-Material Fabric — By the length" href="https://wa.me/919419176883" target="_blank" rel="noopener">Enquire</a>
+              </article>
+              <article class="x-prod" data-cat="fabrics">
+                <div class="x-zoom"><img src="sw-fabric.jpg" alt="Shelves of Superwool fabric rolls" loading="lazy" /></div>
+                <h3>Superwool Fabric <span>Bulk rolls</span></h3>
+                <p>Supplied by the length or in bulk</p>
+                <a class="x-link" data-enquire="Superwool Fabric — Bulk rolls" href="https://wa.me/919419176883" target="_blank" rel="noopener">Enquire</a>
+              </article>
+              <article class="x-prod" data-cat="colours">
+                <div class="x-zoom"><img src="sw-swatches.jpg" alt="A board of solid colour swatches" loading="lazy" /></div>
+                <h3>Colour Range <span>Solid shades</span></h3>
+                <p>Colour matching on request</p>
+                <a class="x-link" data-enquire="Colour Range — Solid shades" href="https://wa.me/919419176883" target="_blank" rel="noopener">Enquire</a>
+              </article>
+              <article class="x-prod" data-cat="shawls stoles fabrics">
+                <div class="x-zoom"><img src="sw-craft2.jpg" alt="Fabric bolts and scissors on an atelier table" loading="lazy" /></div>
+                <h3>Private Label <span>Your label</span></h3>
+                <p>Plain blanks ready for your label</p>
+                <a class="x-link" data-enquire="Private Label — Your label" href="https://wa.me/919419176883" target="_blank" rel="noopener">Enquire</a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec x-sec--ivory" id="stoles" aria-labelledby="stoles-h">
+          <div class="x-wrap x-split">
+            <div class="x-split__media x-zoom x-reveal"><img src="fx-stole.jpg" alt="A woman in a dusty rose stole walking through an arched corridor" loading="lazy" /></div>
+            <div class="x-split__text x-reveal">
+              <p class="x-label x-label--muted">Superwool Stoles</p>
+              <h2 class="x-h2" id="stoles-h">Stoles, light and plain.</h2>
+              <p class="x-lead">Plain Superwool stoles in solid colours — lighter and narrower than a shawl, soft enough to wear every day, and clean enough to embroider, print or label as your own.</p>
+              <ul class="x-points">
+                <li>Solid colours, plain weave</li>
+                <li>Fringed or hemmed edges</li>
+                <li>Ideal for designer collections and boutique shelves</li>
+                <li>Bulk and repeat orders for exporters</li>
+              </ul>
+              <p><a class="x-link" data-enquire="Superwool Stoles" href="https://wa.me/919419176883" target="_blank" rel="noopener">Enquire about stoles</a></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="fabrics" aria-labelledby="fabrics-h">
+          <div class="x-wrap x-split x-split--rev">
+            <div class="x-split__media x-zoom x-reveal"><img src="sw-fabric-detail.jpg" alt="Charcoal Superwool fabric, folded, with a cone of yarn" loading="lazy" /></div>
+            <div class="x-split__text x-reveal">
+              <p class="x-label x-label--muted">Dress-Material Fabrics</p>
+              <h2 class="x-h2" id="fabrics-h">Fabric by the length, for your designs.</h2>
+              <p class="x-lead">Plain Superwool dress-material fabric for suits, coats, kurtas and winter wear — a fine, even base for fashion designers to cut, tailor and finish their way.</p>
+              <ul class="x-points">
+                <li>Plain solid colours</li>
+                <li>Supplied by the length or in bulk</li>
+                <li>Colour matching on request</li>
+                <li>For designers, boutiques and exporters</li>
+              </ul>
+              <p><a class="x-link" data-enquire="Dress-material fabrics" href="https://wa.me/919419176883" target="_blank" rel="noopener">Enquire about fabrics</a></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec x-sec--ivory2" id="lookbook" aria-labelledby="look-h">
+          <div class="x-wrap">
+            <div class="x-sec__head x-reveal">
+              <p class="x-label x-label--muted">Lookbook</p>
+              <h2 class="x-h2" id="look-h">Plain Superwool, worn beautifully.</h2>
+              <p class="x-lead">How plain Superwool looks once designers make it theirs.</p>
+            </div>
+            <div class="x-look">
+              <figure class="x-reveal">
+                <div class="x-zoom"><img src="fx-shawl.jpg" alt="A man wearing a bottle green Superwool shawl" loading="lazy" /></div>
+                <figcaption><b>i</b>Superwool Shawl, bottle green</figcaption>
+              </figure>
+              <figure class="x-reveal">
+                <div class="x-zoom"><img src="fx-stole.jpg" alt="A woman wearing a dusty rose Superwool stole" loading="lazy" style="object-position: 60% center" /></div>
+                <figcaption><b>ii</b>Superwool Stole, dusty rose</figcaption>
+              </figure>
+              <figure class="x-reveal">
+                <div class="x-zoom"><img src="sw-craft2.jpg" alt="Bolts of dress-material fabric on the atelier table" loading="lazy" /></div>
+                <figcaption><b>iii</b>Dress-material fabric, on the atelier floor</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="craft" aria-labelledby="craft-h">
+          <div class="x-wrap">
+            <div class="x-craft__top">
+              <div class="x-zoom x-reveal"><img src="sw-stoles.jpg" alt="Plain pastel stoles folded on a linen table" loading="lazy" /></div>
+              <div class="x-craft__intro x-reveal">
+                <p class="x-label x-label--muted">The Craft</p>
+                <h2 class="x-h2" id="craft-h">Plain, done properly.</h2>
+              </div>
+            </div>
+            <ol class="x-steps x-reveal">
+              <li><span class="x-num">01</span><h3>Yarn</h3><p>Fine Superwool yarn, chosen for a soft hand and even colour.</p></li>
+              <li><span class="x-num">02</span><h3>Weave</h3><p>Woven plain and even, so every piece takes dye, print or needlework cleanly.</p></li>
+              <li><span class="x-num">03</span><h3>Finish</h3><p>Washed, finished and edged with a neat fringe or hem.</p></li>
+              <li><span class="x-num">04</span><h3>Check &amp; pack</h3><p>Checked piece by piece, folded and packed for trade orders.</p></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="x-sec x-sec--ivory" id="colours" aria-labelledby="colours-h">
+          <div class="x-wrap x-split">
+            <div class="x-split__media x-split__media--wide x-zoom x-reveal"><img src="sw-swatches.jpg" alt="A colour swatch board of solid shades" loading="lazy" /></div>
+            <div class="x-split__text x-reveal">
+              <p class="x-label x-label--muted">Colours</p>
+              <h2 class="x-h2" id="colours-h">Solid shades, matched to your collection.</h2>
+              <p class="x-lead">Solid shades for matching your collection; ask for current colours.</p>
+              <p><a class="x-link" data-enquire="your colour card — please send the current colours" href="https://wa.me/919419176883" target="_blank" rel="noopener">Request the colour card</a></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="trade" aria-labelledby="trade-h">
+          <div class="x-wrap">
+            <div class="x-sec__head x-reveal">
+              <p class="x-label x-label--muted">For the Trade</p>
+              <h2 class="x-h2" id="trade-h">For fashion designers, boutiques and exporters.</h2>
+            </div>
+            <div class="x-cols x-reveal">
+              <div><h3 class="x-h3">Fashion designers</h3><p>A clean base for embroidery, print and your own finishing.</p></div>
+              <div><h3 class="x-h3">Boutiques</h3><p>Plain shawls and stoles in the colours your customers ask for.</p></div>
+              <div><h3 class="x-h3">Exporters</h3><p>Steady supply of plain Superwool pieces and fabric for your orders.</p></div>
+            </div>
+            <ul class="x-services x-reveal" aria-label="Services">
+              <li>Bulk and repeat orders</li>
+              <li>Colour matching on request</li>
+              <li>Shawls, stoles and fabric by the length</li>
+              <li>Private label ready</li>
+              <li>Samples on request</li>
+            </ul>
+            <p class="x-trade__line x-reveal">Tell us the product, colours and quantity — we'll reply with pricing and lead times.</p>
+          </div>
+        </section>
+
+        <section class="x-sec x-sec--ivory" id="quote" aria-labelledby="quote-h">
+          <div class="x-wrap">
+            <div class="x-sec__head x-reveal">
+              <p class="x-label x-label--muted">Trade quote</p>
+              <h2 class="x-h2" id="quote-h">Request a trade quote</h2>
+            </div>
+            <form class="x-form x-reveal" id="x-quote" novalidate>
+              <div class="x-field"><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required /></div>
+              <div class="x-field"><label for="q-company">Company</label><input id="q-company" name="company" autocomplete="organization" /></div>
+              <div class="x-field"><label for="q-country">Country</label><input id="q-country" name="country" autocomplete="country-name" /></div>
+              <div class="x-field"><label for="q-qty">Quantity</label><input id="q-qty" name="quantity" placeholder="" /></div>
+              <fieldset class="x-field x-field--full">
+                <legend>Product</legend>
+                <div class="x-chips">
+                  <label class="x-chip"><input type="checkbox" name="product" value="Shawls" /><span>Shawls</span></label>
+                  <label class="x-chip"><input type="checkbox" name="product" value="Stoles" /><span>Stoles</span></label>
+                  <label class="x-chip"><input type="checkbox" name="product" value="Fabric" /><span>Fabric</span></label>
+                </div>
+              </fieldset>
+              <div class="x-field x-field--full"><label for="q-colours">Colours</label><input id="q-colours" name="colours" /></div>
+              <div class="x-field x-field--full"><label for="q-msg">Message</label><textarea id="q-msg" name="message" rows="3"></textarea></div>
+              <div class="x-form__actions">
+                <button class="x-btn x-btn--solid" type="submit">Send via WhatsApp</button>
+                <button class="x-btn" type="button" id="x-quote-mail">Send by email</button>
+              </div>
+              <p class="x-form__note">WhatsApp +91 94191 76883 · kayson507@gmail.com</p>
+            </form>
+          </div>
+        </section>
+
+        <section class="x-sec" id="contact" aria-labelledby="contact-h">
+          <div class="x-wrap x-contact">
+            <div class="x-split__text x-reveal">
+              <p class="x-label x-label--muted">Contact</p>
+              <h2 class="x-h2" id="contact-h">Let's talk trade.</h2>
+              <p class="x-sign">H.B. Ahmed, CEO</p>
+            </div>
+            <dl class="x-reveal">
+              <div><dt>Phone &amp; WhatsApp</dt><dd><a href="https://wa.me/919419176883" target="_blank" rel="noopener">+91 94191 76883</a></dd></div>
+              <div><dt>Phone</dt><dd><a href="tel:+919797120645">+91 97971 20645</a></dd></div>
+              <div><dt>Email</dt><dd><a href="mailto:kayson507@gmail.com">kayson507@gmail.com</a></dd></div>
+              <div><dt>GSTIN</dt><dd>01AWOPA5548F1ZT</dd></div>
+              <div style="grid-column: 1 / -1"><dt>Address</dt><dd>Near Ferovas Clinical Lab, Soura, Srinagar, J&amp;K, India<br /><a class="x-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ferovas%20Clinical%20Lab%2C%20Soura%2C%20Srinagar" target="_blank" rel="noopener">Get directions</a></dd></div>
+            </dl>
+          </div>
+        </section>
+      </main>
+
+      <footer class="x-foot">
+        <div class="x-wrap">
+          <div class="x-foot__card">
+            <div>
+              <p class="x-label x-label--muted">Colour card</p>
+              <h2 class="x-h3">Request our colour card</h2>
+            </div>
+            <form id="x-card" novalidate>
+              <div class="x-field"><label for="c-email">Your email</label><input id="c-email" type="email" name="email" autocomplete="email" required /></div>
+              <button class="x-btn" type="submit">Request</button>
+            </form>
+          </div>
+          <div class="x-foot__cols">
+            <div><h2>Collection</h2><ul>
+              <li><a href="#shop" data-filter="shawls">Shawls</a></li>
+              <li><a href="#stoles">Stoles</a></li>
+              <li><a href="#fabrics">Dress Fabrics</a></li>
+              <li><a href="#colours">Colours</a></li>
+              <li><a href="#lookbook">Lookbook</a></li>
+            </ul></div>
+            <div><h2>The House</h2><ul>
+              <li><a href="#house">About KGC</a></li>
+              <li><a href="#craft">The Craft</a></li>
+              <li class="x-plain">A sister concern of Kayson Agencies</li>
+            </ul></div>
+            <div><h2>Trade</h2><ul>
+              <li><a href="#trade">For the trade</a></li>
+              <li><a href="#quote">Request a quote</a></li>
+              <li><a href="#shop" data-filter="all">Private label</a></li>
+              <li class="x-plain">Samples on request</li>
+            </ul></div>
+            <div><h2>Contact</h2><ul>
+              <li><a href="https://wa.me/919419176883" target="_blank" rel="noopener">WhatsApp +91 94191 76883</a></li>
+              <li><a href="tel:+919797120645">+91 97971 20645</a></li>
+              <li><a href="mailto:kayson507@gmail.com">kayson507@gmail.com</a></li>
+              <li class="x-plain">Soura, Srinagar, J&amp;K, India</li>
+            </ul></div>
+          </div>
+          <div class="x-foot__bottom">
+            <p>© 2026 KGC — Kayson Global Crafts</p>
+            <p>GSTIN 01AWOPA5548F1ZT</p>
+            <img src="kgc-logo-kayson.png" alt="KGC Kayson Global Crafts" />
+          </div>
+        </div>
+      </footer>
+
+      <a class="x-float" href="https://wa.me/919419176883" target="_blank" rel="noopener" aria-label="Chat with KGC on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 20.4l1.2-4.1A8.4 8.4 0 1 1 8 19.3z"/><path d="M9.2 8.1c-.4 3.2 3.4 7 6.6 6.6l.8-1.5-1.9-1-.9.8c-1.2-.5-2.2-1.5-2.7-2.7l.8-.9-1-1.9z"/></svg></a>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var WA = "https://wa.me/919419176883";
+        var MAIL = "kayson507@gmail.com";
+        var doc = document;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function $$(s, r) { return [].slice.call((r || doc).querySelectorAll(s)); }
+        function wa(text) { return WA + "?text=" + encodeURIComponent(text); }
+
+        // Enquire links
+        $$("[data-enquire]").forEach(function (a) {
+          a.href = wa("Hello KGC, I'd like to enquire about: " + a.getAttribute("data-enquire"));
+        });
+
+        // Header compacts on scroll
+        var header = doc.getElementById("x-header");
+        function onScroll() { header.classList.toggle("is-compact", window.scrollY > 60); }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        // Mobile menu
+        var menu = doc.getElementById("x-menu"), burger = doc.querySelector(".x-burger"), closeBtn = doc.querySelector(".x-menu__close");
+        function setMenu(open) {
+          menu.classList.toggle("is-open", open);
+          menu.setAttribute("aria-hidden", open ? "false" : "true");
+          burger.setAttribute("aria-expanded", open ? "true" : "false");
+          doc.body.style.overflow = open ? "hidden" : "";
+          if (open) closeBtn.focus(); else burger.focus();
+        }
+        burger.addEventListener("click", function () { setMenu(true); });
+        closeBtn.addEventListener("click", function () { setMenu(false); });
+        $$("#x-menu ul a").forEach(function (a) { a.addEventListener("click", function () { menu.classList.remove("is-open"); menu.setAttribute("aria-hidden", "true"); burger.setAttribute("aria-expanded", "false"); doc.body.style.overflow = ""; }); });
+        doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.classList.contains("is-open")) setMenu(false); });
+
+        // Collection filter
+        var grid = doc.getElementById("x-grid"), tabs = $$(".x-filter button"), timer;
+        function applyFilter(f) {
+          tabs.forEach(function (t) { t.setAttribute("aria-pressed", t.getAttribute("data-f") === f ? "true" : "false"); });
+          function swap() {
+            $$(".x-prod", grid).forEach(function (p) {
+              var cats = p.getAttribute("data-cat").split(" ");
+              p.hidden = !(f === "all" || cats.indexOf(f) > -1);
+            });
+            grid.classList.remove("is-fading");
+          }
+          clearTimeout(timer);
+          if (reduce) { swap(); return; }
+          grid.classList.add("is-fading");
+          timer = setTimeout(swap, 300);
+        }
+        tabs.forEach(function (t) { t.addEventListener("click", function () { applyFilter(t.getAttribute("data-f")); }); });
+        $$("a[data-filter]").forEach(function (a) { a.addEventListener("click", function () { applyFilter(a.getAttribute("data-filter")); }); });
+
+        // Fade-up on scroll
+        var items = $$(".x-reveal");
+        if (reduce || !("IntersectionObserver" in window)) {
+          items.forEach(function (el) { el.classList.add("is-in"); });
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+          }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+          items.forEach(function (el) { io.observe(el); });
+        }
+
+        // Trade quote form
+        var form = doc.getElementById("x-quote");
+        function compose() {
+          var v = function (n) { return (form.elements[n].value || "").trim(); };
+          var products = $$("input[name=product]:checked", form).map(function (i) { return i.value; }).join(", ");
+          var lines = ["Hello KGC, I'd like a trade quote.", ""];
+          [["Name", v("name")], ["Company", v("company")], ["Country", v("country")], ["Product", products], ["Colours", v("colours")], ["Quantity", v("quantity")], ["Message", v("message")]]
+            .forEach(function (p) { if (p[1]) lines.push(p[0] + ": " + p[1]); });
+          return lines.join("\n");
+        }
+        function valid() {
+          var name = form.elements.name;
+          if (!name.value.trim()) { name.setCustomValidity("Please add your name."); name.reportValidity(); name.focus(); name.setCustomValidity(""); return false; }
+          return true;
+        }
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!valid()) return;
+          window.open(wa(compose()), "_blank", "noopener");
+        });
+        doc.getElementById("x-quote-mail").addEventListener("click", function () {
+          if (!valid()) return;
+          window.location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Trade quote request — " + form.elements.name.value.trim()) + "&body=" + encodeURIComponent(compose());
+        });
+
+        // Colour card request
+        var card = doc.getElementById("x-card");
+        card.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var em = card.elements.email;
+          if (!em.value.trim() || !em.checkValidity()) { em.setCustomValidity("Please enter a valid email."); em.reportValidity(); em.setCustomValidity(""); return; }
+          window.location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Colour card request") + "&body=" + encodeURIComponent("Hello KGC,\n\nPlease send your current colour card to: " + em.value.trim() + "\n\nThank you.");
+        });
+      })();
+    </script>
+  </body>
+</html>
