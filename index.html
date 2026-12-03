@@ -123,7 +123,7 @@
       :root { --x-hh: 101px; --x-ah: 0px; }
       @media (max-width: 1020px) { :root { --x-hh: 83px; } }
       .x-header { transition: background-color .45s var(--x-ease), border-color .45s var(--x-ease); }
-      .x-header.is-over { background-color: transparent; background-image: linear-gradient(rgba(20,18,15,.34), rgba(20,18,15,0)); border-bottom-color: transparent; }
+      .x-header.is-over { background-color: rgba(20,18,15,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); background-image: linear-gradient(rgba(20,18,15,.2), rgba(20,18,15,0)); border-bottom-color: transparent; }
       .x-header.is-over .x-nav a, .x-header.is-over .x-burger, .x-header.is-over .x-wa-ico { color: #fff; }
       .x-header.is-over .x-nav a { text-shadow: 0 1px 8px rgba(0,0,0,.25); }
       .x-header.is-over .x-wa-ico span { border-color: rgba(255,255,255,.85); }
@@ -326,6 +326,93 @@
       /* colours */
       .x-split__media--wide.x-zoom { aspect-ratio: 3 / 2; }
 
+      /* shade card */
+      .x-sh { overflow: hidden; }
+      @supports (overflow: clip) { .x-sh { overflow: clip; } }
+      .x-sh__stage { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+      .x-sh__left { display: grid; gap: 28px; min-width: 0; }
+      .x-sh__fold { position: relative; padding-top: 14px; filter: drop-shadow(0 18px 24px rgba(28,26,23,.12)); }
+      .x-sh__fold::before { content: ""; position: absolute; z-index: 2; top: 4px; left: -2%; right: -2%; height: 7px; border-radius: 4px; background: linear-gradient(#8A6A49, #5A4128); box-shadow: 0 2px 6px rgba(28,26,23,.25); }
+      .x-sh__cloth { --sh: #EFE8DA; position: relative; aspect-ratio: 4 / 4.6; max-height: 600px; width: 100%; background-color: var(--sh); transition: background-color 1.4s var(--x-ease); transform-origin: 50% 0; animation: x-sh-sway 9s ease-in-out infinite alternate;
+        background-image:
+          linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,0) 12%, rgba(0,0,0,0) 70%, rgba(0,0,0,.16)),
+          linear-gradient(90deg, rgba(0,0,0,.20) 0%, rgba(255,255,255,.10) 7%, rgba(0,0,0,.10) 15%, rgba(255,255,255,.18) 26%, rgba(0,0,0,.16) 38%, rgba(255,255,255,.08) 48%, rgba(0,0,0,.12) 57%, rgba(255,255,255,.16) 68%, rgba(0,0,0,.14) 79%, rgba(255,255,255,.10) 89%, rgba(0,0,0,.22) 100%);
+        clip-path: polygon(0 0, 100% 0, 100% 97%, 94% 99.2%, 86% 97.4%, 76% 99.6%, 66% 97.2%, 55% 99.4%, 44% 97.6%, 33% 99.8%, 22% 97.3%, 12% 99.3%, 5% 97.6%, 0 98.8%); }
+      .x-sh__cloth::before, .x-sh__cloth::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+      .x-sh__cloth::before { background:
+          repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 1px, transparent 1px 3px),
+          repeating-linear-gradient(-45deg, rgba(0,0,0,.06) 0 1px, transparent 1px 4px),
+          repeating-linear-gradient(0deg, rgba(0,0,0,.03) 0 1px, transparent 1px 2px); }
+      .x-sh__cloth::after { background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.16) 50%, transparent 62%); background-size: 260% 100%; background-position: 120% 0; animation: x-sh-sheen 8s var(--x-ease) infinite; mix-blend-mode: soft-light; }
+      .x-sh__cap { position: absolute; z-index: 1; inset: 0; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; justify-content: space-between; color: var(--x-ink); transition: color 1.2s var(--x-ease); }
+      .x-sh__cloth[data-tone="light"] .x-sh__cap { color: var(--x-ivory); }
+      .x-sh__cap .x-label { align-self: flex-start; padding: 6px 10px; background: rgba(250,247,242,.94); color: var(--x-ink); }
+      .x-sh__namerow { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; }
+      .x-sh__name { font: 300 clamp(44px, 6vw, 88px)/1 var(--x-serif); letter-spacing: -0.01em; transition: opacity .5s var(--x-ease); }
+      .x-sh__no { font: italic 300 clamp(20px, 2vw, 28px)/1 var(--x-serif); }
+      .x-sh__name.is-swap, .x-sh__no.is-swap { opacity: 0; }
+      .x-sh__no { transition: opacity .5s var(--x-ease); }
+      .x-sh__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+      .x-sh__dot { width: 12px; height: 12px; border-radius: 50%; margin-right: 12px; background: var(--sh, #EFE8DA); box-shadow: 0 0 0 1px rgba(250,247,242,.6); transition: background-color 1s var(--x-ease); }
+
+      .x-sh__ringbox { --cw: 54px; --ch: 92px; --rz: 168px; position: relative; height: 400px; perspective: 1000px; display: grid; place-items: center; min-width: 0; }
+      .x-sh__ringbox::after { content: ""; position: absolute; left: 50%; bottom: 54px; width: calc(var(--rz) * 2.1); height: 34px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(28,26,23,.16), transparent); pointer-events: none; }
+      .x-sh__tilt { position: relative; width: var(--cw); height: var(--ch); transform-style: preserve-3d; transform: rotateX(-14deg); }
+      .x-sh__ring { position: absolute; inset: 0; transform-style: preserve-3d; animation: x-sh-spin 46s linear infinite; }
+      @media (hover: hover) { .x-sh__ringbox:hover .x-sh__ring, .x-sh__row:hover .x-sh__track { animation-play-state: paused; } .x-sh__sw:hover i { transform: translateY(-4px); } }
+      .x-sh__ringbox:has(:focus-visible) .x-sh__ring { animation-play-state: paused; }
+      .x-sh__cone { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; transform: rotateY(calc(var(--i) * 20deg)) translateZ(var(--rz)); -webkit-tap-highlight-color: transparent; }
+      .x-sh__cone i { position: absolute; inset: 0; display: block; transition: transform .5s var(--x-ease);
+        clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%); background-color: var(--c);
+        background-image: linear-gradient(90deg, rgba(0,0,0,.28), rgba(255,255,255,.14) 38%, rgba(255,255,255,.06) 55%, rgba(0,0,0,.30)), repeating-linear-gradient(-8deg, rgba(255,255,255,.12) 0 1px, rgba(0,0,0,.08) 1px 2px, transparent 2px 3px); }
+      .x-sh__cone i::before { content: ""; position: absolute; left: 41%; right: 41%; top: -1px; height: 12%; background: linear-gradient(90deg, #C8B79C, #EFE6D6, #B9A688); }
+      .x-sh__cone.is-on i { transform: translateY(-12px); }
+      .x-sh__cone:focus-visible { outline-offset: 2px; }
+
+      .x-sh__rows { margin-top: clamp(48px, 7vw, 96px); display: grid; gap: 18px; }
+      .x-sh__row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+      .x-sh__track { display: flex; width: max-content; animation: x-sh-left 70s linear infinite; }
+      .x-sh__row--b .x-sh__track { animation: x-sh-right 110s linear infinite; }
+      .x-sh__row.is-held .x-sh__track { animation-play-state: paused; }
+      .x-sh__row:has(:focus-visible) .x-sh__track { animation-play-state: paused; }
+      .x-sh__set { display: flex; gap: 16px; padding: 6px 8px 6px; list-style: none; margin: 0; }
+      .x-sh__sw { display: grid; gap: 10px; justify-items: center; width: 96px; padding: 4px 0 6px; border: 0; background: none; cursor: pointer; color: var(--x-ink); -webkit-tap-highlight-color: transparent; }
+      .x-sh__sw i { position: relative; display: block; width: 84px; height: 76px; margin-bottom: 9px; background-color: var(--c); transition: transform .45s var(--x-ease), box-shadow .45s var(--x-ease);
+        background-image: linear-gradient(135deg, rgba(255,255,255,.14), rgba(0,0,0,.10)), repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgba(0,0,0,.07) 0 1px, transparent 1px 3px);
+        box-shadow: 0 1px 2px rgba(28,26,23,.10); }
+      .x-sh__sw i::after { content: ""; position: absolute; left: 3px; right: 3px; top: 100%; height: 9px; background: repeating-linear-gradient(90deg, var(--c) 0 1.5px, transparent 1.5px 3.5px); -webkit-mask-image: linear-gradient(180deg, #000 40%, rgba(0,0,0,.35)); mask-image: linear-gradient(180deg, #000 40%, rgba(0,0,0,.35)); }
+      .x-sh__sw span { font: 400 12px/1.2 var(--x-sans); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+      .x-sh__sw[aria-pressed="true"] i { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--x-ivory-2), 0 0 0 2px var(--x-ink); }
+      .x-sh__note { margin-top: 28px !important; text-align: center; font: 300 13px/1.6 var(--x-sans); color: var(--x-body); }
+      .x-sh__sr { position: absolute; left: -9999px; top: 0; white-space: nowrap; }
+
+      @keyframes x-sh-spin { to { transform: rotateY(-360deg); } }
+      @keyframes x-sh-left { to { transform: translateX(-50%); } }
+      @keyframes x-sh-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+      @keyframes x-sh-sway { from { transform: rotate(-.35deg) skewX(.4deg); } to { transform: rotate(.35deg) skewX(-.4deg); } }
+      @keyframes x-sh-sheen { 0% { background-position: 120% 0; } 60%, 100% { background-position: -20% 0; } }
+
+      @media (max-width: 900px) {
+        .x-sh__stage { grid-template-columns: minmax(0, 1fr); }
+        .x-sh__ringbox { order: 2; }
+      }
+      @media (max-width: 600px) {
+        .x-sh__cloth { aspect-ratio: 4 / 4.4; }
+        .x-sh__ringbox { --cw: 44px; --ch: 74px; --rz: 124px; height: 290px; perspective: 760px; }
+        .x-sh__ringbox::after { bottom: 44px; }
+        .x-sh__sw { width: 84px; }
+        .x-sh__sw i { width: 72px; height: 64px; }
+        .x-sh__set { gap: 12px; }
+        .x-sh__ctas .x-btn { width: 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .x-sh__ring, .x-sh__track, .x-sh__row--b .x-sh__track, .x-sh__cloth, .x-sh__cloth::after { animation: none; }
+        .x-sh__row { overflow-x: auto; scrollbar-width: none; }
+        .x-sh__row::-webkit-scrollbar { display: none; }
+        .x-sh__set[aria-hidden="true"] { display: none; }
+        .x-sh__cloth, .x-sh__cap, .x-sh__name, .x-sh__no, .x-sh__cone i, .x-sh__sw i { transition: none; }
+      }
+
       /* trade */
       .x-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); }
       .x-cols > div { border-top: 1px solid var(--x-line-2); padding-top: 24px; display: grid; gap: 12px; align-content: start; }
@@ -426,14 +513,14 @@
       <a class="x-skip" href="#main">Skip to content</a>
       <p class="x-announce">Trade enquiries worldwide · Samples on request · WhatsApp <a href="https://wa.me/919419176883" target="_blank" rel="noopener">+91 94191 76883</a></p>
 
-      <header class="x-header" id="x-header">
+      <header class="x-header is-over" id="x-header">
         <div class="x-header__in">
           <button class="x-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="x-menu"><span></span><span></span><span></span></button>
           <ul class="x-nav">
             <li><a href="#shop" data-filter="shawls">Shawls</a></li>
             <li><a href="#stoles">Stoles</a></li>
             <li><a href="#fabrics">Fabrics</a></li>
-            <li><a href="#colours">Colours</a></li>
+            <li><a href="#shades">Colours</a></li>
             <li><a href="#craft">Craft</a></li>
           </ul>
           <a class="x-header__logo" href="#top" aria-label="KGC Kayson Global Crafts, back to top"><img src="kgc-logo-kayson.png" alt="KGC Kayson Global Crafts" /></a>
@@ -456,7 +543,7 @@
           <li><a href="#shop" data-filter="shawls">Shawls</a></li>
           <li><a href="#stoles">Stoles</a></li>
           <li><a href="#fabrics">Fabrics</a></li>
-          <li><a href="#colours">Colours</a></li>
+          <li><a href="#shades">Colours</a></li>
           <li><a href="#craft">Craft</a></li>
           <li><a href="#house">About</a></li>
           <li><a href="#trade">Trade</a></li>
@@ -593,6 +680,38 @@
               </article>
             </div>
           </div>
+        </section>
+
+        <section class="x-sec x-sec--ivory2 x-sh" id="shades" aria-labelledby="shades-h">
+          <div class="x-wrap">
+            <div class="x-sec__head x-reveal">
+              <p class="x-label x-label--muted">Colour · Plain Superwool</p>
+              <h2 class="x-h2" id="shades-h">The Shade Card</h2>
+              <p class="x-lead">Solid shades for shawls, stoles and dress fabrics, dyed to match across an order. Colour matching on request.</p>
+            </div>
+            <div class="x-sh__stage">
+              <div class="x-sh__left">
+                <div class="x-sh__fold">
+                  <div class="x-sh__cloth" id="x-sh-cloth" data-tone="dark">
+                    <div class="x-sh__cap" aria-hidden="true">
+                      <p class="x-label" id="x-sh-hex">#EFE8DA</p>
+                      <div class="x-sh__namerow"><p class="x-sh__name" id="x-sh-name">Ivory</p><p class="x-sh__no" id="x-sh-no">No. 01</p></div>
+                    </div>
+                  </div>
+                </div>
+                <p class="x-sh__sr" id="x-sh-status" aria-live="polite"></p>
+                <div class="x-sh__ctas">
+                  <a class="x-btn x-btn--solid" id="x-sh-enquire" href="https://wa.me/919419176883?text=Hello%20KGC%2C%20I'd%20like%20to%20enquire%20about%20Superwool%20in%20Ivory." target="_blank" rel="noopener" aria-label="Enquire about Superwool in Ivory on WhatsApp"><span class="x-sh__dot" id="x-sh-dot" aria-hidden="true"></span>Enquire about this shade</a>
+                  <a class="x-link" href="https://wa.me/919419176883?text=Hello%20KGC%2C%20I'd%20like%20to%20request%20your%20full%20Superwool%20colour%20card." target="_blank" rel="noopener">Request the full colour card</a>
+                </div>
+              </div>
+              <div class="x-sh__ringbox" aria-hidden="true">
+                <div class="x-sh__tilt"><div class="x-sh__ring" id="x-sh-ring"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="x-sh__rows" id="x-sh-rows" role="group" aria-label="Swatches, choose a shade"></div>
+          <div class="x-wrap"><p class="x-sh__note">Shades on screen are indicative. Ask for physical swatches before ordering.</p></div>
         </section>
 
         <section class="x-sec x-sec--ivory" id="stoles" aria-labelledby="stoles-h">
@@ -814,7 +933,7 @@
               <li><a href="#shop" data-filter="shawls">Shawls</a></li>
               <li><a href="#stoles">Stoles</a></li>
               <li><a href="#fabrics">Dress Fabrics</a></li>
-              <li><a href="#colours">Colours</a></li>
+              <li><a href="#shades">Colours</a></li>
               <li><a href="#lookbook">Lookbook</a></li>
             </ul></div>
             <div><h2>The House</h2><ul>
@@ -1059,6 +1178,139 @@
           if (!em.value.trim() || !em.checkValidity()) { em.setCustomValidity("Please enter a valid email."); em.reportValidity(); em.setCustomValidity(""); return; }
           window.location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Colour card request") + "&body=" + encodeURIComponent("Hello KGC,\n\nPlease send your current colour card to: " + em.value.trim() + "\n\nThank you.");
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        var cloth = document.getElementById("x-sh-cloth");
+        var ring = document.getElementById("x-sh-ring");
+        var rows = document.getElementById("x-sh-rows");
+        if (!cloth || !ring || !rows) return;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var SHADES = [
+          ["Ivory", "#EFE8DA"], ["Oat", "#D8C9AE"], ["Camel", "#B48A5A"], ["Walnut", "#6E5135"],
+          ["Dusty Rose", "#C99A9A"], ["Rose", "#B7777F"], ["Maroon", "#6B1F2A"], ["Rust", "#A4552F"],
+          ["Mustard", "#C49A3A"], ["Sage", "#9AA58A"], ["Bottle Green", "#1F4A38"], ["Teal", "#2E5E63"],
+          ["Navy", "#1E2A44"], ["Powder Blue", "#A9B8C9"], ["Lilac", "#A79AB5"], ["Grey", "#9A9893"],
+          ["Charcoal", "#3A3A3A"], ["Black", "#161616"]
+        ];
+        var WA = "https://wa.me/919419176883?text=";
+        var nameEl = document.getElementById("x-sh-name");
+        var noEl = document.getElementById("x-sh-no");
+        var hexEl = document.getElementById("x-sh-hex");
+        var status = document.getElementById("x-sh-status");
+        var enq = document.getElementById("x-sh-enquire");
+        var current = 0, auto = null, visible = true, swapT = null;
+
+        function num(i) { return "No. " + (i < 9 ? "0" : "") + (i + 1); }
+        function lum(hex) {
+          var c = [1, 3, 5].map(function (p) {
+            var v = parseInt(hex.substr(p, 2), 16) / 255;
+            return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+          });
+          return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+        }
+        var L_INK = lum("#1C1A17"), L_IVORY = lum("#FAF7F2");
+        function tone(hex) {
+          var l = lum(hex);
+          return (l + 0.05) / (L_INK + 0.05) >= (L_IVORY + 0.05) / (l + 0.05) ? "dark" : "light";
+        }
+
+        function mk(tag, cls) { var el = document.createElement(tag); if (cls) el.className = cls; return el; }
+        var buttons = [];
+
+        // ring of cones
+        SHADES.forEach(function (s, i) {
+          var b = mk("span", "x-sh__cone");
+          b.style.setProperty("--i", i);
+          b.style.setProperty("--c", s[1]);
+          b.setAttribute("data-i", i);
+          b.appendChild(mk("i"));
+          ring.appendChild(b);
+          buttons.push(b);
+        });
+
+        // swatch marquee rows
+        function row(order, cls, hiddenRow) {
+          var r = mk("div", "x-sh__row " + cls);
+          var track = mk("div", "x-sh__track");
+          for (var k = 0; k < 2; k++) {
+            var ul = mk("ul", "x-sh__set");
+            if (k === 1 || hiddenRow) ul.setAttribute("aria-hidden", "true");
+            order.concat(order).forEach(function (i, n) {
+              var s = SHADES[i];
+              var li = mk("li");
+              var b = mk("button", "x-sh__sw");
+              b.type = "button";
+              b.style.setProperty("--c", s[1]);
+              b.setAttribute("data-i", i);
+              var dup = k === 1 || hiddenRow || n >= order.length;
+              if (dup) { b.tabIndex = -1; li.setAttribute("aria-hidden", "true"); }
+              else b.setAttribute("aria-label", s[0] + " swatch, shade " + num(i));
+              b.appendChild(mk("i"));
+              var t = mk("span"); t.textContent = s[0]; t.setAttribute("aria-hidden", "true");
+              b.appendChild(t);
+              li.appendChild(b);
+              ul.appendChild(li);
+              buttons.push(b);
+            });
+            track.appendChild(ul);
+          }
+          r.appendChild(track);
+          var held = null;
+          function hold() { clearTimeout(held); r.classList.add("is-held"); }
+          function release() { clearTimeout(held); held = setTimeout(function () { r.classList.remove("is-held"); }, 1400); }
+          r.addEventListener("touchstart", hold, { passive: true });
+          r.addEventListener("touchend", release, { passive: true });
+          r.addEventListener("touchcancel", release, { passive: true });
+          rows.appendChild(r);
+        }
+        var idx = SHADES.map(function (_, i) { return i; });
+        row(idx, "x-sh__row--a", false);
+        row(idx.slice(9).concat(idx.slice(0, 9)).reverse(), "x-sh__row--b", true);
+
+        function select(i, byUser) {
+          var s = SHADES[i];
+          current = i;
+          cloth.style.setProperty("--sh", s[1]);
+          cloth.setAttribute("data-tone", tone(s[1]));
+          enq.style.setProperty("--sh", s[1]);
+          enq.href = WA + encodeURIComponent("Hello KGC, I'd like to enquire about Superwool in " + s[0] + ".");
+          enq.setAttribute("aria-label", "Enquire about Superwool in " + s[0] + " on WhatsApp");
+          buttons.forEach(function (b) {
+            var on = +b.getAttribute("data-i") === i;
+            b.classList.toggle("is-on", on);
+            if (b.tagName === "BUTTON") b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          function write() { nameEl.textContent = s[0]; noEl.textContent = num(i); hexEl.textContent = s[1]; }
+          if (reduce) write();
+          else {
+            nameEl.classList.add("is-swap"); noEl.classList.add("is-swap");
+            clearTimeout(swapT);
+            swapT = setTimeout(function () { write(); nameEl.classList.remove("is-swap"); noEl.classList.remove("is-swap"); }, 420);
+          }
+          if (byUser) {
+            if (auto) { clearInterval(auto); auto = null; }
+            status.textContent = "Selected " + s[0] + ", " + num(i);
+          }
+        }
+
+        document.getElementById("shades").addEventListener("click", function (e) {
+          var b = e.target.closest ? e.target.closest("[data-i]") : null;
+          if (!b) return;
+          select(+b.getAttribute("data-i"), true);
+        });
+
+        select(0, false);
+        if (!reduce) {
+          if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(cloth);
+          }
+          auto = setInterval(function () {
+            if (!visible || document.hidden) return;
+            select((current + 1) % SHADES.length, false);
+          }, 3000);
+        }
       })();
     </script>
   </body>
