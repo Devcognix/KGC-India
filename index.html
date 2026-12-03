@@ -15,6 +15,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
     />
+    <link rel="preload" as="image" href="hero-dal.jpg" />
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-hero.css" />
     <script>document.documentElement.className += " x-js";</script>
@@ -137,6 +138,8 @@
       .x-hero.is-live .x-slide.is-active { transform: scale(1.08); }
       .x-hero .x-slide--stole { object-position: center 35%; }
       .x-hero .x-slide--shawl { object-position: center 30%; }
+      .x-hero .x-slide--dal { object-position: 60% 40%; }
+      @media (max-width: 1020px) { .x-hero .x-slide--dal { object-position: 88% 30%; } }
       .x-hero::after { z-index: 2; background: linear-gradient(to bottom, rgba(20,18,15,0) 0%, rgba(20,18,15,0) 30%, rgba(20,18,15,.75) 100%); }
       .x-hero__copy { z-index: 3; }
 
@@ -172,16 +175,15 @@
         .x-hero__ctas .x-btn--ghost-light { border-color: rgba(255,255,255,.9); }
         .x-hero__ctas .x-btn--ghost-light span { border-bottom: 0; padding-bottom: 0; }
         .x-hero__ctas .x-btn--ghost-light:hover { background: rgba(255,255,255,.12); }
-        .x-hero__dots { right: calc(clamp(16px, 2.5vw, 32px) + 54px + 8px); bottom: 22px; gap: 2px; }
+        .x-hero__copy .x-label { gap: 10px; letter-spacing: .06em; white-space: nowrap; }
+        .x-hero__dots { left: 0; right: 0; width: max-content; margin-inline: auto; bottom: 18px; gap: 8px; }
         .x-hero__dot { width: 30px; }
-        .x-hero__cue { position: absolute; z-index: 3; left: 50%; bottom: 14px; width: 96px; margin-left: -48px; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; color: rgba(255,255,255,.85); font: 400 12px/1 var(--x-sans); letter-spacing: .24em; text-transform: uppercase; text-decoration: none; padding-left: .24em; }
-        .x-hero__cue i { position: relative; width: 1px; height: 36px; background: rgba(255,255,255,.3); overflow: hidden; }
-        .x-hero__cue i::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 40%; background: #fff; animation: x-cue 2.2s var(--x-ease) infinite; }
+        .x-site .x-hero__cue, .x-hero__cue { display: none !important; }
       }
       @keyframes x-cue { 0% { transform: translateY(-100%); } 100% { transform: translateY(260%); } }
       @media (prefers-reduced-motion: reduce) {
-        .x-hero .x-slide:not(.x-slide--hero) { display: none; }
-        .x-hero .x-slide--hero { opacity: 1; transform: none !important; transition: none; }
+        .x-hero .x-slide:not(.x-slide--dal) { display: none; }
+        .x-hero .x-slide--dal { opacity: 1; transform: none !important; transition: none; }
         .x-hero__dots { display: none; }
         .x-hero__cue i::after { animation: none; height: 100%; background: rgba(255,255,255,.6); }
         .x-js .x-hero [data-enter], .x-js .x-hero .x-w, .x-js .x-hero .x-h1:not(.is-split) { opacity: 1; transform: none; transition: none; }
@@ -390,6 +392,25 @@
       .x-float svg { width: 22px; height: 22px; }
       .x-site .x-float:focus-visible { border-radius: 50%; }
 
+      /* mobile polish */
+      @media (max-width: 720px) {
+        .x-float { width: 44px; height: 44px; right: 14px; bottom: 16px; background: rgba(250,247,242,.86); border: 1px solid rgba(42,38,34,.18); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 2px 10px rgba(20,18,15,.08); transition: opacity .35s var(--x-ease), visibility .35s, transform .35s var(--x-ease), background-color .4s var(--x-ease), color .4s var(--x-ease); }
+        .x-float svg { width: 19px; height: 19px; }
+        .x-float.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px); }
+        .x-filter { flex-wrap: nowrap; justify-content: flex-start; gap: 0 14px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; }
+        .x-filter::-webkit-scrollbar { display: none; }
+        .x-filter button { flex: 0 0 auto; padding: 0; letter-spacing: .08em; }
+        .x-filter button:first-child { margin-left: auto; }
+        .x-filter button:last-child { margin-right: auto; }
+        .x-filter button::after { bottom: 0; }
+        .x-filter.is-overflow:not(.is-end) { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+        .x-sec:not(.x-mk) { padding-bottom: 72px; }
+        .x-mk__quote { padding-bottom: 72px; }
+      }
+      @media (max-width: 374px) {
+        .x-hero__copy .x-label { letter-spacing: .02em; }
+      }
+
       /* reveal */
       .x-js .x-reveal { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--x-ease), transform 1s var(--x-ease); }
       .x-js .x-reveal.is-in { opacity: 1; transform: none; }
@@ -450,7 +471,8 @@
 
       <main class="x-main" id="main">
         <section class="x-hero" aria-label="Introduction">
-          <img class="x-slide x-slide--hero is-active" src="fx-hero.jpg" alt="A woman wrapped in a camel Superwool stole against a stone wall" />
+          <img class="x-slide x-slide--dal is-active" src="hero-dal.jpg" alt="A woman in a plain ivory woven shawl on a jetty at Dal Lake, Srinagar" fetchpriority="high" />
+          <img class="x-slide x-slide--hero" src="fx-hero.jpg" alt="A woman wrapped in a camel Superwool stole against a stone wall" decoding="async" />
           <img class="x-slide x-slide--stole" src="fx-stole.jpg" alt="A model wearing a plain Superwool stole" decoding="async" />
           <img class="x-slide x-slide--shawl" src="fx-shawl.jpg" alt="A model wrapped in a plain Superwool shawl" decoding="async" />
           <div class="x-hero__copy">
@@ -464,6 +486,7 @@
           </div>
           <div class="x-hero__dots" data-enter aria-hidden="true">
             <span class="x-hero__dot" aria-current="true"></span>
+            <span class="x-hero__dot" aria-current="false"></span>
             <span class="x-hero__dot" aria-current="false"></span>
             <span class="x-hero__dot" aria-current="false"></span>
           </div>
@@ -625,8 +648,8 @@
                 <figcaption><b>ii</b>Superwool Stole, dusty rose</figcaption>
               </figure>
               <figure class="x-reveal">
-                <div class="x-zoom"><img src="sw-craft2.jpg" alt="Bolts of dress-material fabric on the atelier table" loading="lazy" /></div>
-                <figcaption><b>iii</b>Dress-material fabric, on the atelier floor</figcaption>
+                <div class="x-zoom"><img src="lb-fabric.jpg" alt="A designer unrolling plain camel Superwool fabric in a bright Srinagar atelier beside an ivory kurta on a dress form" loading="lazy" /></div>
+                <figcaption><b>iii</b>Dress-material fabric, in the atelier</figcaption>
               </figure>
             </div>
           </div>
@@ -649,7 +672,7 @@
                 <p>Fine Superwool yarn, chosen for a soft hand and even colour. Every lot is checked before it goes near the loom, so a shawl, a stole and a length of fabric from the same order match.</p>
               </div>
 
-              <figure class="x-mk__fig" data-i="1"><img src="mk-loom.jpg" alt="A weaver's hands at a wooden handloom weaving plain camel cloth" loading="lazy" /></figure>
+              <figure class="x-mk__fig" data-i="1"><img src="mk-weaver.jpg" alt="A Kashmiri woman weaving plain camel cloth at a wooden handloom in a Srinagar atelier" loading="lazy" /></figure>
               <div class="x-mk__text" data-i="1">
                 <p class="x-mk__num" aria-hidden="true">02</p>
                 <p class="x-label">The Weave, 02 / 04</p>
@@ -657,7 +680,7 @@
                 <p>Woven plain and even, so every piece takes dye, print or needlework cleanly. No pattern to fight, just a fine, quiet base for your design.</p>
               </div>
 
-              <figure class="x-mk__fig" data-i="2"><img src="sw-stole-detail.jpg" alt="Folded pastel stoles with a camel stole on a chair" loading="lazy" /></figure>
+              <figure class="x-mk__fig" data-i="2"><img src="mk-finish.jpg" alt="Hands knotting the fringe of a plain bottle-green stole" loading="lazy" /></figure>
               <div class="x-mk__text" data-i="2">
                 <p class="x-mk__num" aria-hidden="true">03</p>
                 <p class="x-label">The Finish, 03 / 04</p>
@@ -665,7 +688,7 @@
                 <p>Washed, finished and edged with a neat fringe or hem. The cloth relaxes into the soft drape your customers feel first.</p>
               </div>
 
-              <figure class="x-mk__fig" data-i="3"><img src="sw-fabric.jpg" alt="Shelves of plain Superwool fabric rolls" loading="lazy" /></figure>
+              <figure class="x-mk__fig" data-i="3"><img src="mk-house.jpg" alt="A woman folding a dusty rose shawl onto a neat stack tied with linen ribbon" loading="lazy" /></figure>
               <div class="x-mk__text" data-i="3">
                 <p class="x-mk__num" aria-hidden="true">04</p>
                 <p class="x-label">The House, 04 / 04</p>
@@ -934,6 +957,33 @@
         }
         tabs.forEach(function (t) { t.addEventListener("click", function () { applyFilter(t.getAttribute("data-f")); }); });
         $$("a[data-filter]").forEach(function (a) { a.addEventListener("click", function () { applyFilter(a.getAttribute("data-filter")); }); });
+
+        // Filter row: fade on the right while more tabs sit off-screen; keep the pressed tab in view
+        var frow = doc.querySelector(".x-filter");
+        if (frow) {
+          var fEdge = function () {
+            var over = frow.scrollWidth > frow.clientWidth + 1;
+            frow.classList.toggle("is-overflow", over);
+            frow.classList.toggle("is-end", !over || frow.scrollLeft + frow.clientWidth >= frow.scrollWidth - 2);
+          };
+          frow.addEventListener("scroll", fEdge, { passive: true });
+          window.addEventListener("resize", fEdge);
+          if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fEdge);
+          fEdge();
+          tabs.forEach(function (t) { t.addEventListener("click", function () { if (frow.scrollWidth > frow.clientWidth) t.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce ? "auto" : "smooth" }); }); });
+        }
+
+        // Floating WhatsApp: hidden while the hero or the footer is on screen (styled on mobile only)
+        var fab = doc.querySelector(".x-float"), heroEl = doc.querySelector(".x-hero"), footEl = doc.querySelector(".x-foot");
+        if (fab && "IntersectionObserver" in window) {
+          var seen = { hero: false, foot: false };
+          var fabIO = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { seen[en.target === heroEl ? "hero" : "foot"] = en.isIntersecting; });
+            fab.classList.toggle("is-hidden", seen.hero || seen.foot);
+          }, { threshold: 0 });
+          if (heroEl) fabIO.observe(heroEl);
+          if (footEl) fabIO.observe(footEl);
+        }
 
         // Fade-up on scroll
         var items = $$(".x-reveal");
