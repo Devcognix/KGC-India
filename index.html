@@ -260,19 +260,66 @@
       .x-look figcaption b { font: 400 12px/1 var(--x-sans); font-style: normal; letter-spacing: .2em; margin-right: 10px; color: #6E5135; }
       @media (max-width: 760px) { .x-look { grid-template-columns: 1fr; gap: 40px; } .x-look figure:nth-child(2) .x-zoom { aspect-ratio: 3 / 4; } }
 
-      /* craft */
-      .x-craft__top { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 7vw, 120px); align-items: end; margin-bottom: clamp(48px, 7vw, 96px); }
-      .x-craft__top .x-zoom { aspect-ratio: 4 / 5; }
-      .x-craft__intro { display: grid; gap: 22px; padding-bottom: 12px; }
-      .x-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--x-line-2); }
-      .x-steps li { padding: 28px 24px 0 0; display: grid; gap: 10px; align-content: start; }
-      .x-steps li + li { padding-left: 24px; border-left: 1px solid var(--x-line); }
-      .x-steps .x-num { font: 300 40px/1 var(--x-serif); color: var(--x-camel); }
-      .x-steps h3 { font: 400 12px/1.4 var(--x-sans); letter-spacing: .22em; text-transform: uppercase; color: var(--x-ink); }
-      .x-steps p { font-size: 15px; line-height: 1.7; }
-      @media (max-width: 960px) { .x-steps { grid-template-columns: repeat(2, 1fr); } .x-steps li:nth-child(3) { padding-left: 0; border-left: 0; } .x-steps li { padding-bottom: 28px; } }
-      @media (max-width: 760px) { .x-craft__top { grid-template-columns: 1fr; } }
-      @media (max-width: 520px) { .x-steps { grid-template-columns: 1fr; } .x-steps li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--x-line); } }
+      /* the making */
+      .x-mk { padding-bottom: 0; }
+      .x-mk__story { display: grid; grid-template-columns: 1fr; gap: 0; }
+      .x-mk__rail { display: none; }
+      .x-mk__fig { margin: 0; overflow: hidden; background: var(--x-ivory-2); aspect-ratio: 4 / 5; }
+      .x-mk__fig img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .x-mk__text { display: grid; gap: 14px; align-content: start; padding: 28px 0 72px; max-width: 34em; }
+      .x-mk__num { font: 300 clamp(88px, 9vw, 124px)/.9 var(--x-serif); color: var(--x-camel); opacity: .5; letter-spacing: -0.02em; }
+      .x-mk__text .x-label { color: #6E5135; }
+      .x-mk__text p:not(.x-label):not(.x-mk__num) { font-size: 16px; line-height: 1.8; }
+      .x-js .x-mk__fig, .x-js .x-mk__text { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--x-ease), transform 1s var(--x-ease); }
+      .x-js .x-mk__fig.is-in, .x-js .x-mk__text.is-in { opacity: 1; transform: none; }
+
+      @media (min-width: 900px) {
+        .x-mk__story { grid-template-columns: minmax(0, 1fr) 96px minmax(0, .9fr); }
+        .x-mk__fig, .x-mk__rail { grid-row: 1 / 5; align-self: start; position: sticky; top: 84px; height: calc(100vh - 112px); min-height: 520px; }
+        .x-mk__fig { grid-column: 1; aspect-ratio: auto; }
+        .x-mk__text { grid-column: 3; min-height: 90vh; align-content: center; padding: 0; }
+        .x-mk__text[data-i="0"] { grid-row: 1; }
+        .x-mk__text[data-i="1"] { grid-row: 2; }
+        .x-mk__text[data-i="2"] { grid-row: 3; }
+        .x-mk__text[data-i="3"] { grid-row: 4; }
+        .x-mk__rail { grid-column: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+        .x-mk__rail i { position: relative; width: 1px; height: 160px; background: var(--x-line-2); overflow: hidden; }
+        .x-mk__rail i::after { content: ""; position: absolute; inset: 0; background: var(--x-ink); transform: scaleY(var(--x-p, .25)); transform-origin: top; transition: transform 1s var(--x-ease); }
+        .x-mk__rail span { font: 400 12px/1 var(--x-sans); letter-spacing: .2em; color: var(--x-ink); writing-mode: vertical-rl; }
+        .x-js .x-mk__fig { opacity: 0; transform: none; transition: opacity 1s ease-in-out; }
+        .x-js .x-mk__fig img { transform: scale(1); transition: transform 0s linear 1s; }
+        .x-js .x-mk__fig.is-active { opacity: 1; z-index: 1; }
+        .x-js .x-mk__fig.is-active img { transform: scale(1.07); transition: transform 10s linear; }
+        .x-js .x-mk__text, .x-js .x-mk__text.is-in { opacity: .35; transform: none; transition: opacity .8s var(--x-ease); }
+        .x-js .x-mk__text.is-active { opacity: 1; }
+      }
+
+      .x-mk__quote { margin: clamp(56px, 8vw, 112px) 0 0; background: var(--x-ivory); padding: clamp(72px, 10vw, 140px) var(--x-gut); text-align: center; display: grid; justify-items: center; gap: 28px; }
+      .x-mk__quote blockquote { margin: 0; max-width: 18em; position: relative; }
+      .x-mk__quote blockquote::before { content: "\201C"; display: block; font: 300 clamp(96px, 11vw, 160px)/.6 var(--x-serif); color: var(--x-camel); opacity: .55; margin-bottom: 18px; }
+      .x-mk__quote blockquote p { font: italic 300 clamp(28px, 3.6vw, 50px)/1.25 var(--x-serif); color: var(--x-ink); }
+      .x-mk__quote figcaption { color: var(--x-body); }
+
+      .x-marquee { overflow: hidden; border-top: 1px solid var(--x-line-2); border-bottom: 1px solid var(--x-line-2); padding: 22px 0; }
+      .x-marquee__track { display: flex; width: max-content; animation: x-marquee 60s linear infinite; }
+      .x-marquee:hover .x-marquee__track { animation-play-state: paused; }
+      .x-marquee__set { display: flex; flex: none; list-style: none; margin: 0; padding: 0; }
+      .x-marquee__set li { font: 400 clamp(17px, 1.6vw, 22px)/1.2 var(--x-serif); letter-spacing: .2em; text-transform: uppercase; color: var(--x-ink); white-space: nowrap; display: flex; align-items: center; }
+      .x-marquee__set li::after { content: "·"; color: var(--x-camel); padding: 0 1.4em; }
+      @keyframes x-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .x-js .x-mk__fig, .x-js .x-mk__text, .x-js .x-mk__text.is-in { opacity: 1; transform: none; transition: none; }
+        .x-js .x-mk__fig img, .x-js .x-mk__fig.is-active img { transform: none; transition: none; }
+        .x-mk__rail i::after { transition: none; }
+        .x-marquee__track { animation: none; width: auto; justify-content: center; }
+        .x-marquee__set { flex-wrap: wrap; justify-content: center; row-gap: 10px; padding-inline: var(--x-gut); }
+        .x-marquee__set[aria-hidden] { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) and (min-width: 900px) {
+        .x-js .x-mk__fig { opacity: 0; }
+        .x-js .x-mk__fig.is-active { opacity: 1; }
+      }
 
       /* colours */
       .x-split__media--wide.x-zoom { aspect-ratio: 3 / 2; }
@@ -585,21 +632,63 @@
           </div>
         </section>
 
-        <section class="x-sec" id="craft" aria-labelledby="craft-h">
+        <section class="x-sec x-mk" id="craft" aria-labelledby="craft-h">
           <div class="x-wrap">
-            <div class="x-craft__top">
-              <div class="x-zoom x-reveal"><img src="sw-stoles.jpg" alt="Plain pastel stoles folded on a linen table" loading="lazy" /></div>
-              <div class="x-craft__intro x-reveal">
-                <p class="x-label x-label--muted">The Craft</p>
-                <h2 class="x-h2" id="craft-h">Plain, done properly.</h2>
+            <div class="x-sec__head x-reveal">
+              <p class="x-label x-label--muted">The Making</p>
+              <h2 class="x-h2" id="craft-h">Plain, done properly.</h2>
+            </div>
+            <div class="x-mk__story" id="x-mk">
+              <div class="x-mk__rail" aria-hidden="true"><i></i><span id="x-mk-count">01 / 04</span></div>
+
+              <figure class="x-mk__fig is-active" data-i="0"><img src="mk-yarn.jpg" alt="Wool yarn cones and skeins on a workshop bench" loading="lazy" /></figure>
+              <div class="x-mk__text is-active" data-i="0">
+                <p class="x-mk__num" aria-hidden="true">01</p>
+                <p class="x-label">The Yarn, 01 / 04</p>
+                <h3 class="x-h3">Fine Superwool, chosen by hand</h3>
+                <p>Fine Superwool yarn, chosen for a soft hand and even colour. Every lot is checked before it goes near the loom, so a shawl, a stole and a length of fabric from the same order match.</p>
+              </div>
+
+              <figure class="x-mk__fig" data-i="1"><img src="mk-loom.jpg" alt="A weaver's hands at a wooden handloom weaving plain camel cloth" loading="lazy" /></figure>
+              <div class="x-mk__text" data-i="1">
+                <p class="x-mk__num" aria-hidden="true">02</p>
+                <p class="x-label">The Weave, 02 / 04</p>
+                <h3 class="x-h3">Woven plain, on purpose</h3>
+                <p>Woven plain and even, so every piece takes dye, print or needlework cleanly. No pattern to fight, just a fine, quiet base for your design.</p>
+              </div>
+
+              <figure class="x-mk__fig" data-i="2"><img src="sw-stole-detail.jpg" alt="Folded pastel stoles with a camel stole on a chair" loading="lazy" /></figure>
+              <div class="x-mk__text" data-i="2">
+                <p class="x-mk__num" aria-hidden="true">03</p>
+                <p class="x-label">The Finish, 03 / 04</p>
+                <h3 class="x-h3">Washed, edged and softened</h3>
+                <p>Washed, finished and edged with a neat fringe or hem. The cloth relaxes into the soft drape your customers feel first.</p>
+              </div>
+
+              <figure class="x-mk__fig" data-i="3"><img src="sw-fabric.jpg" alt="Shelves of plain Superwool fabric rolls" loading="lazy" /></figure>
+              <div class="x-mk__text" data-i="3">
+                <p class="x-mk__num" aria-hidden="true">04</p>
+                <p class="x-label">The House, 04 / 04</p>
+                <h3 class="x-h3">Checked, folded, sent from Srinagar</h3>
+                <p>Checked piece by piece, folded and packed for trade orders in Srinagar, ready for your label, your boutique shelf or your export carton.</p>
               </div>
             </div>
-            <ol class="x-steps x-reveal">
-              <li><span class="x-num">01</span><h3>Yarn</h3><p>Fine Superwool yarn, chosen for a soft hand and even colour.</p></li>
-              <li><span class="x-num">02</span><h3>Weave</h3><p>Woven plain and even, so every piece takes dye, print or needlework cleanly.</p></li>
-              <li><span class="x-num">03</span><h3>Finish</h3><p>Washed, finished and edged with a neat fringe or hem.</p></li>
-              <li><span class="x-num">04</span><h3>Check &amp; pack</h3><p>Checked piece by piece, folded and packed for trade orders.</p></li>
-            </ol>
+          </div>
+
+          <figure class="x-mk__quote x-reveal">
+            <blockquote><p>Plain is not simple. It is the canvas the finest work is made on.</p></blockquote>
+            <figcaption class="x-label">KGC — Kayson Global Crafts, Srinagar</figcaption>
+          </figure>
+
+          <div class="x-marquee" aria-label="How KGC makes it">
+            <div class="x-marquee__track">
+              <ul class="x-marquee__set">
+                <li>Fine Superwool yarn</li><li>Woven plain and even</li><li>Washed and finished</li><li>Fringed or hemmed</li><li>Checked piece by piece</li><li>Made in Srinagar</li>
+              </ul>
+              <ul class="x-marquee__set" aria-hidden="true">
+                <li>Fine Superwool yarn</li><li>Woven plain and even</li><li>Washed and finished</li><li>Fringed or hemmed</li><li>Checked piece by piece</li><li>Made in Srinagar</li>
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -855,6 +944,36 @@
             entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
           }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
           items.forEach(function (el) { io.observe(el); });
+        }
+
+        // The Making: sticky story
+        var mk = doc.getElementById("x-mk");
+        if (mk) {
+          var figs = $$(".x-mk__fig", mk), texts = $$(".x-mk__text", mk);
+          var count = doc.getElementById("x-mk-count"), rail = mk.querySelector(".x-mk__rail"), active = 0;
+          function setActive(i) {
+            if (i === active) return;
+            active = i;
+            figs.forEach(function (f, n) { f.classList.toggle("is-active", n === i); });
+            texts.forEach(function (t, n) { t.classList.toggle("is-active", n === i); });
+            count.textContent = "0" + (i + 1) + " / 0" + texts.length;
+            rail.style.setProperty("--x-p", (i + 1) / texts.length);
+          }
+          if (!("IntersectionObserver" in window)) {
+            figs.concat(texts).forEach(function (el) { el.classList.add("is-in"); });
+          } else {
+            var mid = new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) { if (en.isIntersecting) setActive(+en.target.getAttribute("data-i")); });
+            }, { rootMargin: "-50% 0px -50% 0px", threshold: 0 });
+            texts.forEach(function (t) { mid.observe(t); });
+            if (reduce) figs.concat(texts).forEach(function (el) { el.classList.add("is-in"); });
+            else {
+              var up = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); up.unobserve(en.target); } });
+              }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+              figs.concat(texts).forEach(function (el) { up.observe(el); });
+            }
+          }
         }
 
         // Trade quote form
